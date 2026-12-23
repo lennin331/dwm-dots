@@ -42,7 +42,7 @@ static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen win
 static const int refreshrate = 60;  /* refresh rate (per second) for client move/resize */
 
 static const Layout layouts[] = {
-	/* symbol     arrange function */
+  /* symbol     arrange function */
 	{ "[]=",      tile },    /* first entry is default */
 	{ "><>",      NULL },    /* no layout function means floating behavior */
 	{ "[M]",      monocle },
@@ -74,7 +74,10 @@ static const char *filemanagercmd[] = {"bash","-c", "nautilus", NULL};
 static const char *obsidiancmd[] = {"md.obsidian.Obsidian", NULL};
 static const char *wallpapercmd[] = {"./wallpaper-selector.sh", NULL};
 static const char *clipcmd[] = { "alacritty", "--class", "dwm_clip", "-o", "window.dimensions.columns=60", "-o", "window.dimensions.lines=20", "-e", "/home/lennin/.local/bin/dwm_clip", NULL };
-
+//up up down sequencing
+static const char *redshift[]     = { "/bin/sh", "-c", "redshift -O 3500", NULL };
+static const char *monochrome[]   = { "/bin/sh", "-c", "vibrant-cli eDP-1 0", NULL };
+static const char *resetfilters[] = { "/bin/sh", "-c", "vibrant-cli eDP-1 1 && redshift -x", NULL };
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
   { 0,          XF86XK_MonBrightnessUp,      spawn,          {.v = brupcmd} },
@@ -90,7 +93,10 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_f,      spawn,          {.v = filemanagercmd } },
 	{ MODKEY,                       XK_o,      spawn,          {.v = obsidiancmd } },
 	{ MODKEY|ShiftMask,             XK_space,  spawn,          {.v = wallpapercmd } },
-	{ MODKEY,                       XK_b,      togglebar,      {0} },
+  { MODKEY|ShiftMask,             XK_b,      spawn,          {.v = monochrome} },
+  { MODKEY|ShiftMask,             XK_n,      spawn,          {.v = redshift} },
+  { MODKEY|ShiftMask,             XK_r,      spawn,          {.v = resetfilters} },
+  { MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
 	{ MODKEY,                       XK_i,      incnmaster,     {.i = +1 } },
