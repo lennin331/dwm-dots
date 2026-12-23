@@ -4,6 +4,7 @@
 https://git.suckless.org/dwm
 ### Bindings
 - Add Feature Bindings
+- Doc Bindings
 ### Dependencies
 - Add the dependency libraries and x11 packs, runtime env, font packs, picom ... everything added over arch
 - Add .xinitrc
