@@ -22,8 +22,8 @@ selected=$(cat "$HISTFILE" | fzf --prompt="clip > " \
 
 # If an item was selected, copy it back to clipboard and primary selections
 if [ -n "$selected" ]; then
-    echo -n "$selected" | xclip -selection clipboard
-    echo -n "$selected" | xclip -selection primary
+    printf '%s' "$selected" | setsid -f xclip -selection clipboard -in >/dev/null 2>&1
+    printf '%s' "$selected" | setsid -f xclip -selection primary -in >/dev/null 2>&1
 fi
 
 # In monocle or stack mode the clip history adapts the current mode attributes and treated as a terminal window
