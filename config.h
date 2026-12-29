@@ -62,6 +62,7 @@ static const Layout layouts[] = {
 /* commands */
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
+static const char *st[] = {"st", NULL};
 static const char *termcmd[]  = { "alacritty",  NULL };
 static const char *shutdowncmd[] = {"shutdown", "now", NULL };
 static const char *brupcmd[] = { "brightnessctl", "set", "10%+", NULL };
@@ -78,6 +79,7 @@ static const char *clipcmd[] = { "alacritty", "--class", "dwm_clip", "-o", "wind
 static const char *redshift[]     = { "/bin/sh", "-c", "redshift -O 3500", NULL };
 static const char *monochrome[]   = { "/bin/sh", "-c", "vibrant-cli eDP-1 0", NULL };
 static const char *resetfilters[] = { "/bin/sh", "-c", "vibrant-cli eDP-1 1 && redshift -x", NULL };
+static const char *chrome[] = { "chromium", NULL};
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
   { 0,          XF86XK_MonBrightnessUp,      spawn,          {.v = brupcmd} },
@@ -87,6 +89,7 @@ static const Key keys[] = {
   {0,                 XF86XK_AudioMute,      spawn,          {.v = mutecmd }},
   { MODKEY|ShiftMask,             XK_0,      spawn,          {.v = shutdowncmd } },
 	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
+	{ MODKEY|ShiftMask,             XK_Return, spawn,          {.v = st} },
 	{ MODKEY|ShiftMask,             XK_c,      spawn,          {.v = clipcmd } },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY|ShiftMask,             XK_p,      spawn,          {.v = shotcmd } },
@@ -96,6 +99,7 @@ static const Key keys[] = {
   { MODKEY|ShiftMask,             XK_b,      spawn,          {.v = monochrome} },
   { MODKEY|ShiftMask,             XK_n,      spawn,          {.v = redshift} },
   { MODKEY|ShiftMask,             XK_r,      spawn,          {.v = resetfilters} },
+  { MODKEY|ShiftMask,             XK_h,      spawn,          {.v = chrome} },
   { MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
